@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+    .container{
+        background-image: url(Pashupatinath_Temple-2020.jpg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    /* ================= AI STYLE INTRO ================= */
+
+    body{
+        background: linear-gradient(120deg, #000000, #0a0a2a, #000000);
+    }
+
+    #intro section{
+        background: rgba(0,0,0,0.6);
+        color: orange;
+        padding: 40px;
+        border-radius: 20px;
+        width: 80%;
+        margin: auto;
+        backdrop-filter: blur(10px);
+
+        animation: floatIn 1.2s ease;
+    }
+
+    @keyframes floatIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    #intro h1{
+        font-size: 40px;
+        font-weight: bold;
+        text-shadow:
+            0 0 10px #00eaff,
+            0 0 20px #00eaff,
+            0 0 40px #0077ff;
+    }
+
+    #intro p{
+        font-size: 18px;
+        opacity: 0;
+        animation: fadeText 2s ease forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes fadeText{
+        to{
+            opacity: 1;
+        }
+    }
+
+    /* button hover AI effect */
+    .btn{
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover{
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgba(0,123,255,0.7);
+    }
+     #ne {
+        display: block;
+        padding: 40px;
+        text-align: center;
+    }
+    #about {
+        display: block;
+        padding: 40px;
+        text-align: center;
+    }
+    #home {
+        display: block;
+        padding: 40px;
+        text-align: center;
+    }
+    .container{
+    position: relative;
+    background-image: url(Pashupatinath_Temple-2020.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+.container::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.8)
+    );
+    z-index: 0;
+}
+
+.container > *{
+    position: relative;
+    z-index: 1;
+}
+.container{
+    background-attachment: fixed;
+}
+.container{
+    animation: zoomBg 20s infinite alternate ease-in-out;
+}
+
+@keyframes zoomBg{
+    from{
+        background-size: 100%;
+    }
+    to{
+        background-size: 110%;
+    }
+}
+#home, #about, #ne{
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+#home:hover, #about:hover, #ne:hover{
+    transform: scale(1.02);
+    transition: 0.3s;
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.7);
+}
+
+
+.ai-card{
+    position: relative;
+    border-radius: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    overflow: hidden;
+}
+
+.ai-card::before{
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, #00f0ff, #0077ff, #00f0ff);
+    z-index: -1;
+    filter: blur(8px);
+    animation: borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow{
+    0%{ transform: rotate(0deg); }
+    100%{ transform: rotate(360deg); }
+}
+#particles{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+    
+</style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a href="" class="navbar-brand">Places to Visit in Nepal</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbar">
+            <ul class="navbar-nav me-auto">
+                <br><br>
+
+                <li class="nav-item">
+                    <button class="btn btn-primary" onclick="showSection('home')">Pasupathinath Temple</button>
+                </li>
+                <br><br>
+
+                <li class="nav-item">
+                    <button class="btn btn-primary" onclick="showSection('about')">Kathmandu valley</button>
+                </li>
+                <br><br>
+
+                <li class="nav-item">
+                    <button class="btn btn-primary" onclick="showSection('ne')">Janakpur</button>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<br><br>
+
+<!-- AI INTRO -->
+<div id="intro">
+    <section class="text-center">
+        <h1>3 Most Beautiful Places in Nepal</h1>
+        <p>Explore Places in Nepal</p>
+    </section>
+</div>
+
+<!-- YOUR CONTENT -->
+<div id="intro2">
+    <p style="font-weight: bold; background-color: blue;">Nepal is a land of mystique and majesty, where ancient temples, snow-clad Himalayan peaks, and vibrant local culture blend into an unforgettable experience. This neighbouring country of India, offers a plethora of opportunities, not only for adventure enthusiasts but for all travelers, from pilgrims to culture enthusiasts. It is home to some of the highest mountains in the world, including the tallest peak, Mount Everest. The country’s rich cultural heritage is reflected in its art, music, dance, festivals, and UNESCO World Heritage Sites, including ancient temples, palaces, and monuments. Moreover, the Hindu temples and Buddhist monasteries located throughout the country encourage travelers to visit Nepal over and over again.
+
+This popular tourist destination near India can push your limits, surprise you, and make you fall in love with it on several occasions. Although experiencing the best of Nepal may require multiple trips, it is possible to explore the country’s varied aspects in a single visit with proper planning. To make your trip memorable, we have compiled a list of the top places to visit and things to do in Nepal.</p>
+</div>
+
+<div class="container">
+
+    <div id="home" style="display:none">
+        <h1 style="background-color: blue;">Pasupathinath Temple</h1>
+        <p ><strong><h1 style="color:orange; background-image: url(Pashupatinath_Temple-2020.jpg); background-repeat: no-repeat; background-position
+        :center; background-size: cover; font-weight: bold;">Pashupatinath Temple is a sacred Hindu temple dedicated to Lord Shiva in Kathmandu. Located on the banks of the sacred Bagmati River in Kathmandu, Nepal, the temple is one of the oldest and most significant religious complexes in South Asia. Recognised as a UNESCO World Heritage Site since 1979, it is one of seven monument groups in UNESCO's designation of Kathmandu Valley and is described as an "extensive Hindu temple precinct" comprising a vast network of temples, ashrams, inscriptions, and images raised over the centuries along the banks of the sacred Bagmati River.[1] The temple, considered one of the holiest pilgrimage sites for Hindus, is built on an area of 246 hectares (2,460,000 m2) and includes 518 mini-temples and the principal pagoda-style temple</h1></strong>
+            
+        </p>
+    </div>
+
+    <div id="about" style="display:none">
+        <h1 style="background-color:brown;">Kathmandu Valley</h1>
+        <p ><strong>
+            <h1 style="color:orange; background-image: url(Kathmandu-Nepal-Valley-background-Bairavkund-Range.webp); background-repeat: no-repeat; background-position:center; background-size: cover;">Kathmandu Valley is the cultural heart of Nepal.National Capital Area, is a bowl-shaped valley located in the Himalayan mountains of Nepal. It lies at the crossroads of ancient civilizations of the Indian subcontinent and the broader Asian continent, and has at least 130 important monuments, including several pilgrimage sites for Hindus and Buddhists. The valley holds seven World Heritage Sites within it.</h1>
+        </strong>
+            
+        </p>
+    </div>
+
+    <div id="ne" style="display:none">
+        <h1 style="background-color: blue;">Janakpur</h1>
+        <p><strong><h1 style="font-weight: bold; text-shadow:2px 2px 5px rgba(0,0,0,0.7); color: orange; background-image: url(mithila.jpg); background-repeat: no-repeat; background-position: center; background-size: cover;">Janakpurdham, popularly known as Janakpur is named after the ancient King of the Videha kingdom in the Mithila region - Janaka. The rulers of the Videha kingdom were accorded the title Janaka, meaning 'father' in Sanskrit, and this character is the best-known bearer of the same.</h1></strong></p>
+        
+            
+        </p>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function showSection(section){
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("intro2").style.display = "none";
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("about").style.display = "none";
+    document.getElementById("ne").style.display = "none";
+
+    document.getElementById(section).style.display = "block";
+}
+</script>
+
+</body>
+</html>
